@@ -75,7 +75,8 @@ SDLOSXPlatform >> initPlatformSpecific [
 	
 	ObjCLibrary uniqueInstance sendMessage: (ObjCLibrary uniqueInstance lookupSelector: 'finishLaunching') to: sharedApplication.
 	
-	SDLOSXPharoMenu uniqueInstance installInOSXWindow.
+	((self class environment at: #Smalltalk) vm isRunningInWorkerThread) ifFalse: [
+		SDLOSXPharoMenu uniqueInstance installInOSXWindow ].
 	
 	self allowTouchpadInertia.
 
